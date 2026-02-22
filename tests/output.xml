@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.3 on darwin)" generated="2026-02-22T01:35:47.487461" rpa="false" schemaversion="5">
+<suite id="s1" name="Testdemo7" source="/Users/deepnath/PycharmProjects/RobotFramework/tests/testdemo7.robot">
+<test id="s1-t1" name="E2E purchase Validation" line="20">
+<kw name="open the browser with morgage payment url" owner="Generic" type="SETUP">
+<kw name="Open Browser">
+<msg time="2026-02-22T01:35:47.515199" level="FAIL">No keyword with name 'Open Browser' found.</msg>
+<arg>${url}</arg>
+<arg>chrome</arg>
+<status status="FAIL" start="2026-02-22T01:35:47.515175" elapsed="0.000061">No keyword with name 'Open Browser' found.</status>
+</kw>
+<status status="FAIL" start="2026-02-22T01:35:47.514425" elapsed="0.000906">No keyword with name 'Open Browser' found.</status>
+</kw>
+<kw name="Close Browser session" owner="Generic" type="TEARDOWN">
+<kw name="Close Browser">
+<msg time="2026-02-22T01:35:47.516062" level="FAIL">No keyword with name 'Close Browser' found.</msg>
+<status status="FAIL" start="2026-02-22T01:35:47.516049" elapsed="0.000030">No keyword with name 'Close Browser' found.</status>
+</kw>
+<status status="FAIL" start="2026-02-22T01:35:47.515523" elapsed="0.000610">No keyword with name 'Close Browser' found.</status>
+</kw>
+<status status="FAIL" start="2026-02-22T01:35:47.513930" elapsed="0.002241">Setup failed:
+No keyword with name 'Open Browser' found.
+
+Also teardown failed:
+No keyword with name 'Close Browser' found.</status>
+</test>
+<doc>test case to validate login</doc>
+<status status="FAIL" start="2026-02-22T01:35:47.489012" elapsed="0.027351"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Testdemo7" id="s1" pass="0" fail="1" skip="0">Testdemo7</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-02-22T01:35:47.503842" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/tests/testdemo7.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.14/bin
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
+<msg time="2026-02-22T01:35:47.505012" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/tests/testdemo7.robot' on line 4: Initializing library 'shop' with no arguments failed: No library 'SeleniumLibrary' found.
+robot.errors.DataError: No library 'SeleniumLibrary' found.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/deepnath/PycharmProjects/RobotFramework/customLibraries/shop.py", line 8, in __init__
+    self.selLib = BuiltIn().get_library_instance("SeleniumLibrary")
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/robot/libraries/BuiltIn.py", line 4286, in get_library_instance
+    raise RuntimeError(str(err))
+RuntimeError: No library 'SeleniumLibrary' found.</msg>
+<msg time="2026-02-22T01:35:47.506107" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/PO/LandingPage.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.14/bin
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
+<msg time="2026-02-22T01:35:47.507006" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/PO/Generic.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.14/bin
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
+<msg time="2026-02-22T01:35:47.507873" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/PO/CartPage.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.14/bin
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
+<msg time="2026-02-22T01:35:47.512574" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/PO/CheckoutPage.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.14/bin
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
+<msg time="2026-02-22T01:35:47.513511" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/PO/PurchaseConfirmationPage.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Library/Frameworks/Python.framework/Versions/3.14/bin
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
+  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
+</errors>
+</robot>

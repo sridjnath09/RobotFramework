@@ -1,0 +1,4 @@
+*** Test Cases ***,${uname},${pass}
+invalid username,rah,earning@830$3mK2
+invalid password,rahulshetty,1234
+special character,test${6},**12!
