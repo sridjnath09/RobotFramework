@@ -1,108 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.1 (Python 3.14.3 on darwin)" generated="2026-02-22T01:35:47.487461" rpa="false" schemaversion="5">
-<suite id="s1" name="Testdemo7" source="/Users/deepnath/PycharmProjects/RobotFramework/tests/testdemo7.robot">
-<test id="s1-t1" name="E2E purchase Validation" line="20">
-<kw name="open the browser with morgage payment url" owner="Generic" type="SETUP">
-<kw name="Open Browser">
-<msg time="2026-02-22T01:35:47.515199" level="FAIL">No keyword with name 'Open Browser' found.</msg>
-<arg>${url}</arg>
-<arg>chrome</arg>
-<status status="FAIL" start="2026-02-22T01:35:47.515175" elapsed="0.000061">No keyword with name 'Open Browser' found.</status>
+<robot generator="Robot 7.4.1 (Python 3.10.6 on darwin)" generated="2026-02-22T15:48:51.971760" rpa="false" schemaversion="5">
+<suite id="s1" name="testDemo8" source="/Users/deepnath/PycharmProjects/RobotFramework/tests/testDemo8.robot">
+<test id="s1-t1" name="Create Dictionary" line="11">
+<kw name="Validate Dictionary">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-02-22T15:48:52.038540" level="INFO">&amp;{diction} = { name=rahulshetty | course=python | website=rahulshettyacademy.com }</msg>
+<var>&amp;{diction}</var>
+<arg>name=rahulshetty</arg>
+<arg>course=python</arg>
+<arg>website=rahulshettyacademy.com</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-02-22T15:48:52.038300" elapsed="0.000259"/>
 </kw>
-<status status="FAIL" start="2026-02-22T01:35:47.514425" elapsed="0.000906">No keyword with name 'Open Browser' found.</status>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${diction}</arg>
+<arg>name</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-02-22T15:48:52.038638" elapsed="0.000087"/>
 </kw>
-<kw name="Close Browser session" owner="Generic" type="TEARDOWN">
-<kw name="Close Browser">
-<msg time="2026-02-22T01:35:47.516062" level="FAIL">No keyword with name 'Close Browser' found.</msg>
-<status status="FAIL" start="2026-02-22T01:35:47.516049" elapsed="0.000030">No keyword with name 'Close Browser' found.</status>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-02-22T15:48:52.038897" level="INFO">rahulshetty</msg>
+<arg>${diction}[name]</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-02-22T15:48:52.038780" elapsed="0.000138"/>
 </kw>
-<status status="FAIL" start="2026-02-22T01:35:47.515523" elapsed="0.000610">No keyword with name 'Close Browser' found.</status>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-02-22T15:48:52.039074" level="INFO">${url} = rahulshettyacademy.com</msg>
+<var>${url}</var>
+<arg>${diction}</arg>
+<arg>website</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-02-22T15:48:52.038965" elapsed="0.000121"/>
 </kw>
-<status status="FAIL" start="2026-02-22T01:35:47.513930" elapsed="0.002241">Setup failed:
-No keyword with name 'Open Browser' found.
-
-Also teardown failed:
-No keyword with name 'Close Browser' found.</status>
+<status status="PASS" start="2026-02-22T15:48:52.037953" elapsed="0.001163"/>
+</kw>
+<kw name="Add books into library">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-02-22T15:48:52.039482" level="INFO">&amp;{req_body} = { name=RobotFramework | isbn=65789 | aisle=98708 | author=deepNath }</msg>
+<var>&amp;{req_body}</var>
+<arg>name=RobotFramework</arg>
+<arg>isbn=65789</arg>
+<arg>aisle=98708</arg>
+<arg>author=deepNath</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-02-22T15:48:52.039306" elapsed="0.000190"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-02-22T15:48:55.101048" level="INFO">POST Request : url=https://rahulshettyacademy.com/Library/Addbook.php 
+ path_url=/Library/Addbook.php 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '83', 'Content-Type': 'application/json'} 
+ body=b'{"name": "RobotFramework", "isbn": "65789", "aisle": "98708", "author": "deepNath"}' 
+ </msg>
+<msg time="2026-02-22T15:48:55.101164" level="INFO">POST Response : url=https://rahulshettyacademy.com/Library/Addbook.php 
+ status=200, reason=OK 
+ headers={'Date': 'Sun, 22 Feb 2026 14:48:55 GMT', 'Server': 'Apache/2.4.52 (Ubuntu)', 'Strict-Transport-Security': 'max-age=604800; includeSubDomains', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Max-Age': '3600', 'Access-Control-Allow-Headers': 'Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With', 'Content-Length': '46', 'Keep-Alive': 'timeout=5, max=100', 'Connection': 'Keep-Alive', 'Content-Type': 'application/json;charset=UTF-8'} 
+ body={"Msg":"successfully added","ID":"6578998708"} 
+ </msg>
+<arg>${baseURL}/Library/Addbook.php</arg>
+<arg>json=${req_body}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-02-22T15:48:52.039548" elapsed="3.061686"/>
+</kw>
+<status status="PASS" start="2026-02-22T15:48:52.039194" elapsed="3.062117"/>
+</kw>
+<status status="PASS" start="2026-02-22T15:48:52.037524" elapsed="3.063939"/>
 </test>
-<doc>test case to validate login</doc>
-<status status="FAIL" start="2026-02-22T01:35:47.489012" elapsed="0.027351"/>
+<doc>Create Dictionary and validate</doc>
+<status status="PASS" start="2026-02-22T15:48:51.972619" elapsed="3.129138"/>
 </suite>
 <statistics>
 <total>
-<stat pass="0" fail="1" skip="0">All Tests</stat>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
 </total>
 <tag>
 </tag>
 <suite>
-<stat name="Testdemo7" id="s1" pass="0" fail="1" skip="0">Testdemo7</stat>
+<stat name="testDemo8" id="s1" pass="1" fail="0" skip="0">testDemo8</stat>
 </suite>
 </statistics>
 <errors>
-<msg time="2026-02-22T01:35:47.503842" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/tests/testdemo7.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
-Traceback (most recent call last):
-  None
-PYTHONPATH:
-  /Library/Frameworks/Python.framework/Versions/3.14/bin
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
-<msg time="2026-02-22T01:35:47.505012" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/tests/testdemo7.robot' on line 4: Initializing library 'shop' with no arguments failed: No library 'SeleniumLibrary' found.
-robot.errors.DataError: No library 'SeleniumLibrary' found.
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/deepnath/PycharmProjects/RobotFramework/customLibraries/shop.py", line 8, in __init__
-    self.selLib = BuiltIn().get_library_instance("SeleniumLibrary")
-                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/robot/libraries/BuiltIn.py", line 4286, in get_library_instance
-    raise RuntimeError(str(err))
-RuntimeError: No library 'SeleniumLibrary' found.</msg>
-<msg time="2026-02-22T01:35:47.506107" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/PO/LandingPage.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
-Traceback (most recent call last):
-  None
-PYTHONPATH:
-  /Library/Frameworks/Python.framework/Versions/3.14/bin
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
-<msg time="2026-02-22T01:35:47.507006" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/PO/Generic.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
-Traceback (most recent call last):
-  None
-PYTHONPATH:
-  /Library/Frameworks/Python.framework/Versions/3.14/bin
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
-<msg time="2026-02-22T01:35:47.507873" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/PO/CartPage.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
-Traceback (most recent call last):
-  None
-PYTHONPATH:
-  /Library/Frameworks/Python.framework/Versions/3.14/bin
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
-<msg time="2026-02-22T01:35:47.512574" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/PO/CheckoutPage.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
-Traceback (most recent call last):
-  None
-PYTHONPATH:
-  /Library/Frameworks/Python.framework/Versions/3.14/bin
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
-<msg time="2026-02-22T01:35:47.513511" level="ERROR">Error in file '/Users/deepnath/PycharmProjects/RobotFramework/PO/PurchaseConfirmationPage.robot' on line 3: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
-Traceback (most recent call last):
-  None
-PYTHONPATH:
-  /Library/Frameworks/Python.framework/Versions/3.14/bin
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python314.zip
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload
-  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages</msg>
 </errors>
 </robot>

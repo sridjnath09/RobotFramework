@@ -5,7 +5,7 @@ Library    Collections
 Library    String
 Test Setup     open the browser with morgage payment url
 Test Teardown    Close Browser session
-Resource    resource.robot
+Resource    ../PO/Generic.robot
 
 
 

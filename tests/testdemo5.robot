@@ -6,7 +6,7 @@ Library    String
 Library    DataDriver    file=resources/data.csv    encoding=utf_8    dialect=unix
 Test Setup     open the browser with morgage payment url
 Test Teardown    Close Browser session
-Resource    resource.robot
+Resource    ../PO/Generic.robot
 Test Template    Fill Login Form
 
 
